@@ -1,5 +1,12 @@
 Following the project installation section our project will have this structure : 
-
+> ----com.mozium.myproject
+>                    -----
+>                    -----
+>                    -----
+>                    -----
+>                    -----
+>                    -----
+>                    -----
 # How to add a test?
 
 ## Test class
