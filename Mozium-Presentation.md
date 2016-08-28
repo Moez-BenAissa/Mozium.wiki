@@ -24,11 +24,10 @@ It must also meet the following challenges:
 * Re-run error in tests to reduce the number of error
 * Manage / Maintain test execution logs
 * Capture the screens when the test fails to help report any defects promptly
-* Generate auto-documentation of the tests
-* Add reports with mny level of logs : debug, worning, error...
-* Add report with screenshot of all steps to follow the scenarios 
 * Ensure timely execution, controlled and configurable - parallel executions
 * Ensure dashboard capable of rising results with:
-    ** Simple messages easily compréhenssibles
-    ** Reports with relevant contained
-o From documentaion tests
+    * * Simple messages easily compréhenssibles
+    * * Reports with relevant contained
+* *  Generate auto-documentation of the tests
+* *  Add reports with many levels of logs : debug, worning, error...
+* *  Add report with screenshot of all steps to follow the scenarios
