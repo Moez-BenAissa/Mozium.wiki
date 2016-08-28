@@ -52,6 +52,8 @@ Two main layers will be set up to write the tests. The first encapsulates Mozium
 
 # Plateform architecture
 
+image here
+
 Seleium Grid is the core of this architecture. In fact the hub will manage all the tests requests to run them in the right node. 
 All the architecture can be deployed in the same physical machine, multiple machines or virtual machines.
 The best configuration is to distribute the charge in multiple support configuration (if we can).
