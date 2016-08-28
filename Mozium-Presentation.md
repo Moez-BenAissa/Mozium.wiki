@@ -31,3 +31,19 @@ It must also meet the following challenges:
     *   Generate auto-documentation of the tests
     *   Add reports with many levels of logs : debug, worning, error...
     *   Add report with screenshot of all steps to follow the scenarios
+
+# Mozium presentation
+
+
+Mozium Framework is a key in hand automated testing based on Selenium WebDriver and Appium which integrates a set of tools and concepts for the implementation of an automation strategy of rapid tests, easy and sustainable over time.
+Mozium Framework is a test automation for web applications covering the functional requirements or regression tests. It is designed with Java standards Pattern design and enhances the use of standards test design patterns such as [Page Object Pattern](https: //code.google.com/p/selenium/wiki/PageObjects) or [Data Driven Testing](https://en.wikipedia.org/wiki/Data-driven_testing). It also reinforces the application of best practices in the writing test scripts. It also offers simple interfaces, which standardized writing for the web and the mobile tests and accelerate their productions while hiding the complexity of Selenium and other used components.
+Mozium also offers a set of analysis tools, reporting and investigation facility to support testing.
+
+# Global test design
+
+
+Two main layers will be set up to write the tests. The first encapsulates Mozium that wraps itself a set of software libraries. The second encapsulates the tests. This layer is composed of four parts:
+• Tests (were a result of functional tests)
+• Pages (a business layer that is used to describe the stages of testing)
+• Data (all the input data for each test)
+• Execution (were the executions configuration files)
