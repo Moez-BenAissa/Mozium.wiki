@@ -52,10 +52,10 @@ Appium on Mac support both of Ios and Android.
 
 ### Android
 
-# Set up 
+#### Set up 
 Before all, you should have an SDK in your environement to be able to run tests.
 
-### Toolkit development
+#### Toolkit development
 
 **SDK**
 
@@ -75,7 +75,7 @@ Add %ANDROID_HOME%/platfrom_tools to your path
 * cmd: adb version to check if your sdk is installed
 **XCode (only for mac)**
 
-### Appium & NodeJs
+#### Appium & NodeJs
 
 Install desktop version : http://appium.io/downloads.html
 
@@ -91,3 +91,84 @@ To accelerate the emulator of android, I advice to you to install :
 
 The most solution for Android is install Genymotion : 
 *  https://www.genymotion.com/
+
+### IOS
+
+####1. Set up java and maven
+Download and install java, here's link: https://support.apple.com/kb/DL1572?locale=en_US 
+Do the same for maven http://maven.apache.org/download.cgi  (maven is needed when run test locally on iOS)
+
+####2. Install Xcode
+Xcode version 7.1 is recommended by Appium.
+https://developer.apple.com/downloads/?name=Xcode  You will need Apple account to download.
+
+####3. Set up installation location
+Open terminal and type the command
+
+    cd ~
+    mkdir ~/local
+    mkdir ~/node-latest-install
+    cd ~/node-latest-isntall
+    curl http://nodejs.org/dist/node-latest.tar.gz | tar xz --strip-components=1
+    ./configure --prefix=~/local
+    make install
+
+####4. Create your own file .bash_profile
+Our file .bash_profile should look like this.
+
+    if [ -f /etc/.bashrc ]; then
+        . /etc/.bashrc
+    fi
+
+    export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.7.0_45.jdk/Contents/Home
+    export PATH=$HOME/local/bin:$PATH
+and run it
+ 
+    . ~/.bash_profile
+
+####5. Install npm
+    curl https://www.npmjs.com/install.sh | sh
+
+####6. Install grunt cli
+    npm install -g grunt-cli
+
+####7. Install WD
+    npm install wd
+
+####8. Install appium source
+    npm install -g appium
+
+####9. Install appium-doctor
+The current appium doesn't include appium-doctor, so we need to get it ourselves by command:
+
+    npm install -g appium-doctor
+
+####10. Use appium-doctor to check environment dependencies.
+    Ekinos-Mac-mini:~ ekinoffy$ appium-doctor --ios
+    info AppiumDoctor ### Diagnostic starting ###
+    info AppiumDoctor  ✔ Xcode is installed at: /Applications/Xcode.app/Contents/Developer
+    info AppiumDoctor  ✔ Xcode Command Line Tools are installed.
+    info AppiumDoctor  ✔ DevToolsSecurity is enabled.
+    info AppiumDoctor  ✔ The Authorization DB is set up properly.
+    info AppiumDoctor  ✔ The Node.js binary was found at: /Users/ekinoffy/local/bin/node
+    info AppiumDoctor  ✔ HOME is set to: /Users/ekinoffy
+    info AppiumDoctor ### Diagnostic completed, no fix needed. ###
+    info AppiumDoctor
+    info AppiumDoctor Everything looks good, bye!
+    info AppiumDoctor
+
+Appium is capable to fix it for you, but in worst case you need to get your hand dirty :) by download and install the missing one. 
+
+####11. Run appium server from source
+By command:
+
+    appium --command-timeout "9999" --pre-launch --debug-log-spacing --platform-version "9.1" --platform-name "iOS" --app "/Users/ekinoffy/Downloads/AccorHotels.app" --device-name "iPhone 6" --session-override --no-reset
+
+Please change the app location, device name, platform version according to your configuration.
+
+####12. Configure from client for the remote case.
+Since appium is running and listening to his own host (the iOS machine). We're going to configure our client to drive the appium.
+From the json file , just modify the field   "hubUrl":"http://10.161.206.20:4723/wd/hub" to point to the OS machine.
+That's it now your can have fun on iOS. 
+
+Note: We need to install Appium App to be able to inspect element.
