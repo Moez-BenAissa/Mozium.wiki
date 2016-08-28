@@ -41,9 +41,20 @@ Mozium also offers a set of analysis tools, reporting and investigation facility
 
 # Global test design
 
+here an image.
 
 Two main layers will be set up to write the tests. The first encapsulates Mozium that wraps itself a set of software libraries. The second encapsulates the tests. This layer is composed of four parts:
 • Tests (were a result of functional tests)
 • Pages (a business layer that is used to describe the stages of testing)
 • Data (all the input data for each test)
 • Execution (were the executions configuration files)
+
+
+# Plateform architecture
+
+Seleium Grid is the core of this architecture. In fact the hub will manage all the tests requests to run them in the right node. 
+All the architecture can be deployed in the same physical machine, multiple machines or virtual machines.
+The best configuration is to distribute the charge in multiple support configuration (if we can).
+Mobile plateform can be related to the hub of the deployed grid to. We can setup the Appium alone but we can use it by passing by the hub. It is recommanded in order to see get all in one grid dashboard.
+
+
