@@ -26,8 +26,8 @@ It must also meet the following challenges:
 * Capture the screens when the test fails to help report any defects promptly
 * Ensure timely execution, controlled and configurable - parallel executions
 * Ensure dashboard capable of rising results with:
-    * * Simple messages easily compréhenssibles
-    * * Reports with relevant contained
-* *  Generate auto-documentation of the tests
-* *  Add reports with many levels of logs : debug, worning, error...
-* *  Add report with screenshot of all steps to follow the scenarios
+    *  Simple messages easily compréhenssibles
+    *  Reports with relevant contained
+    *   Generate auto-documentation of the tests
+    *   Add reports with many levels of logs : debug, worning, error...
+    *   Add report with screenshot of all steps to follow the scenarios
