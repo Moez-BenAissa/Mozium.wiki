@@ -1,0 +1,34 @@
+# Why a Framework ?
+
+Selenium is a library, it is not a Framework. In addition, native Selenium actions are not really compatible with all browsers and even more used as the click, for example. This is explained by the different and specific behavior of each browser.
+Selenium is the best choice for automated functional tests but it takes a lot of effort of adaptation and implementation of work-arrownds to have a good result. This effort is really expensive.
+Another very costly phase is the maintenance of tests. Selenium is not the right solution to facilitate this. Indeed, apart from the Screen-Shot, it provides no means of reporting or analysis. Even the error messages are very technical to be easily entered.
+For these reasons, Selenium alone is not the radical solution about automated tests.
+In addition, if we write our tests directly with a library you become very dependent on it. And if it changes its interface, you have to change all your tests and sometimes even throw your tests because the library is no longer supported (case Selenium 1).
+For all these reasons and many others choose to go through a testing framework is the best solution. This Framework should be easy to set up, easy to learn, helps to accelerate the production of writing tests and greatly facilitates their support.
+It must also meet the following challenges:
+• Facilitate the writing and reading tests
+• Encapsulate complexities pilot tests and enable test engineers to interface only with libraries implemented
+• Reuse of business functionality tests
+• Develop new tests quickly
+• Facilitate support and modification of tests based on application changes
+• Facilitate debug and investigate to quickly fix errors
+• Ability to replace pilots or external tools without having to change the tests
+• Outsource data and run tests with multiple data
+• Facilitate the integration of third-party tools
+• Support continuous integration
+• Run tests on different platforms / environments
+• Provide a configurable execution
+• Planification of executions
+• Manage the dependencies between tests
+• Re-run error in tests to reduce the number of error
+• Manage / Maintain test execution logs
+• Capture the screens when the test fails to help report any defects promptly
+• Generate auto-documentation of the tests
+• Add reports with mny level of logs : debug, worning, error...
+• Add report with screenshot of all steps to follow the scenarios 
+• Ensure timely execution, controlled and configurable - parallel executions
+• Ensure dashboard capable of rising results with:
+    o Simple messages easily compréhenssibles
+    o Reports with relevant contained
+o From documentaion tests
