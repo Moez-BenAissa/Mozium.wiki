@@ -73,7 +73,7 @@ Set the environment variable ANDROID_HOME={sdkRootFolder}
 Add %ANDROID_HOME%/platfrom_tools to your path
 
 * cmd: adb version to check if your sdk is installed
-**XCode (only for mac)**
+
 
 #### Appium & NodeJs
 
@@ -89,7 +89,7 @@ To accelerate the emulator of android, I advice to you to install :
 
 *  https://software.intel.com/en-us/android/articles/intel-hardware-accelerated-execution-manager
 
-The most solution for Android is install Genymotion : 
+The best solution for Android emulator is to install Genymotion (works for Mac too) : 
 *  https://www.genymotion.com/
 
 ### IOS
@@ -162,13 +162,13 @@ Appium is capable to fix it for you, but in worst case you need to get your hand
 ####11. Run appium server from source
 By command:
 
-    appium --command-timeout "9999" --pre-launch --debug-log-spacing --platform-version "9.1" --platform-name "iOS" --app "/Users/ekinoffy/Downloads/AccorHotels.app" --device-name "iPhone 6" --session-override --no-reset
+    appium --command-timeout "9999" --pre-launch --debug-log-spacing --platform-version "9.3" --platform-name "iOS" --app "/Users/YourUser/Downloads/YourApplication.app" --device-name "iPhone 6" --session-override --no-reset
 
 Please change the app location, device name, platform version according to your configuration.
 
 ####12. Configure from client for the remote case.
 Since appium is running and listening to his own host (the iOS machine). We're going to configure our client to drive the appium.
-From the json file , just modify the field   "hubUrl":"http://10.161.206.20:4723/wd/hub" to point to the OS machine.
+From the json file , just modify the field   "hubUrl":"http://yourHost:4723/wd/hub" to point to the OS machine.
 That's it now your can have fun on iOS. 
 
 Note: We need to install Appium App to be able to inspect element.
