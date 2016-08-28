@@ -90,7 +90,15 @@ To accelerate the emulator of android, I advice to you to install :
 *  https://software.intel.com/en-us/android/articles/intel-hardware-accelerated-execution-manager
 
 The best solution for Android emulator is to install Genymotion (works for Mac too) : 
-*  https://www.genymotion.com/
+Go to https://www.genymotion.com/download/ to download the package if you got Virtual box, just get the genymotion. You need to sign up to download and use genymotion.
+
+
+You have also to install ARM transaltion : 
+Go to http://www.techbae.com/download-install-arm-translation-v1-1-zip-genymotion/ to get package and install it. The package help to install the application onto the intel chip x86.
+
+Now you have only to drag and drop your application in your emulator and emulator is ready for some fun :)
+(This sptep is not used for IOS in fact Appium install the app alone)
+(You need usually the debug mode application to run them on emulator simulator)
 
 ### IOS
 
