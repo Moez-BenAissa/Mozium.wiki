@@ -39,31 +39,48 @@ The execution will include this test : local_exec.xml, wich include the Mozium c
 `package com.google.tests.search; `
 
 `import org.testng.annotations.Test; `
+
 `import com.mozium.myProject.pages.GooglePage; `
+
 `import com.mozium.api.*; `
 
 `public class TestGoogleSearch { `
 
 `@InjectData(json = "./data/google/data-searchGoogle.json") `
+
 `@Test(groups = "Google", description = "test the search google page") `
+
 `public void testSearch() { `
+
    `new GooglePage(). `
+
    `openPage(). `
+
    `search(). `
+
    `verifyResult(); `
+
 `} `
 
 `@InjectData(json = "./data/google/googleSearchAccor.json") `
+
 `@Test(groups = "Google", description = "test the search google page") `
+
 `public void testOpenAccorSite(){ `
+
   `new GooglePage(). `
+
   `openPage(). `
+
   `findAccor().`
+
   `gotoAccor(); `
+
 `} `
 `}`
 
 To remember :
+
 * TestGoogleSearch Test is a suit of functional tests
 * @Test :  a TestNG an annotation that indicates that the testSearch method is a test. It is used to manage tests (enable / Description / Group [useful in reports] / dependsOnMethods [managing dependencies between tests])
 * @InjectData specify which data file to use with each test.
@@ -83,44 +100,66 @@ A page is like a POJO or a bean. It has attributes that correspond to the HTML c
 `public class GoogleHomePage extends MoziumWebPage { `
 
 `@WebLocator(identifier = "q", selector = Selector.name, value = "#searchedKey") `
+
 `private MoziumWebElement input_Search; `
 
 `@WebLocator(identifier = "btnG", selector = Selector.name) `
+
 `private MoziumWebElement btn_Search; `
 
 `@WebLocator(identifier = "//*[@id='vs0p1']", selector = Selector.xpath) `
+
 `private MoziumWebElement link_Accor; `
 
 
 `@Override `
+
 `public String getUrl() { `
+
 `return "http://www.google.com"; `
+
 `} `
 
 `public GooglePage openPage() { `
+
 `Navigator.openUrl(getUrl()); `
+
 `return this; `
+
 `} `
 
 `public GooglePage search() { `
+
 `input_Search.type(); `
+
 `btn_Search.click(); `
+
 `return this; `
+
 `} `
 
 `public void verifyResult() { `
 
 `// first way used fir condional case `
+
 `boolean isPresent = MoziumLocalisationHelper.isElementPresent(input_Search); `
+
 ` if(isPresent){ //do some thing}`
+
 `// second way : assertions will crash the test in negative case `
+
 `Assertion.assertElementPresent(input_Search); `
+
 `Assertion.assertElementPresent(input_Search, "add here your log information, used in the report"); `
+
 `Assertion.assertEqualsToElementValue(input_Search, "Moez Ben Aissa"); `
+
 `Assertion.assertEqualsToElementAttribut(input_Search, "class", "gsfi"); `
+
 `Assertion.assertTextPresent("#searchedKey"); `
 
 `// third way : verification will not crash the test in negative case, it will just add a log line in the report `
+
 `Assertion.verifyElementPresent(input_Search, " your log information"); `
 
 `} `
@@ -153,11 +192,17 @@ To remember :
 * That's all. Assertions and other classes are used as same.
 
 ## data file
-{ "fr":{
-      "searchedKey":"google", 
-      "KeyTest":"test" 
-   }
-}
+`{ `
+
+`"fr":{`
+
+      `"searchedKey":"google", `
+
+      `"KeyTest":"test" `
+
+   `}`
+
+`}`
 
 To remember :
 * The data file format is Json
@@ -178,27 +223,48 @@ The poom.xml file will define profiles that will point to the XMLs file. This co
 ### execution testNg file
 
 `  <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd" > `
+
 `  <suite thread-count="4" verbose="0" name="Local Test suite [test suite]" `
+
 `  parallel="tests"> `
+
 `  <listeners>`
 	`<listener class-name="com.mozium.core.session.ExecutionManager" />`
+
 	`<listener class-name="com.mozium.core.session.TestManager" />`
+
 	`<listener class-name="org.uncommons.reportng.HTMLReporter" />`
+
 	`<listener class-name="org.uncommons.reportng.JUnitXMLReporter" />`
+
 `  </listeners>`
+
 `  <parameter name="configfile" `
+
 `  value="./com/mozium/framework/config/Chrome-local-config.json"></parameter> `
+
 `  <parameter name="protocol" value="selenium" />`
+
 `  <test name="TestGoogle">`
+
 `  <classes>`
+
 `  <class name="com.mozium.google.tests.search.TestGoogleSearch">`
+
 `  <methods> `
+
 `  <include name="testSearch"></include>`
+
 `  <include name="testOpenAccorSite"></include>`
+
 `  </methods>`
+
 `  </class>`
+
 `  </classes>`
+
 `  </test>`
+
 `  </suite>`
 
 To remember :
@@ -211,21 +277,37 @@ To remember :
 → This configuration is for for identification tests that will include. for details see the TestNG format.
 
 ### Mozium configuration file
+
 `{`
+
     `"driverType":"webDriver",`
+
     `"timeOut": 10,`
+
     `"retryTestingCount":1,`
+
     `"highlightActiveElement": false,`
+
     `"localExecution": true,`
+
     `"generateFunctionalDoc" : false,`
+
     `"generateTechnicalDoc" : false,`
+
     `"extentx" : false,`
+
     `"verbose" : false,`
-	`"hubUrl":"http://localhost:4444/wd/hub",`	
+
+    `"hubUrl":"http://localhost:4444/wd/hub",`	
+
     `"browserName":"chrome",`
+
     `"version":null,`
+
     `"platform":"ANY",`
+
     `"startUrl":"http://www.accorhotels.com/fr/france/index.shtml",`
+
     `"proxyUrl":"http://yourProxyURl"`
 
 `}`
@@ -252,69 +334,128 @@ Followin two examlpes of Mobile config. Don't forget to change your protocole to
 Android : 
 
 `{`
+
         `"driverType":"androidDriver",`
+
         `"timeOut": 40,`
+
         `"retryTestingCount":1,`
+
         `"highlightActiveElement":false,`
+
         `"localExecution": true,`
+
         `"generateFunctionalDoc" : false,`
+
         `"generateTechnicalDoc" : false,`
+
         `"extentx" : false,`
+
         `"verbose" : false, `
-        `"hubUrl":"http://localhost:4723/wd/hub",`    
+
+        `"hubUrl":"http://localhost:4723/wd/hub",`   
+ 
 	`"automationName":"appium",`
+
 	`"platformName":"Android",`
+
 	`"platformVersion":"",`
+
 	`"deviceName":"Nexus 4",`
+
 	`"app":"",`
+
 	`"browserName":"",`
+
 	`"newCommandTimeout":"100",`
+
 	`"autoLaunch":true,`
+
 	`"language":"fr",`
+
 	`"locale":"",`
+
 	`"udid":"yourID",`
+
 	`"orientation":"PORTRAIT",`
+
 	`"autoWebview":true,`
+
 	`"noReset":false,`
+
 	`"fullReset":false,	`
+
 	`"bundleId":"",`
+
 	`"androidPackage":"yourAndroidPackage",`
+
 	`"appActivity":"yourAndroidAppActivity",`
+
 	`"unicodekeyboard":"true",`
+
 	`"resetkeyboard":"true"`
+
 `}`
 
 IOS : 
 
 `{`
         `"driverType":"iosDriver",`
+
         `"timeOut": 40, `
+
         `"retryTestingCount":1,`
+
         `"highlightActiveElement":false,`
+
         `"localExecution": true,`
+
         `"generateFunctionalDoc" : false,`
+
         `"generateTechnicalDoc" : false,`
+
         `"extentx" : false,`
+
         `"verbose" : false, `
-        `"hubUrl":"http://127.0.0.1:4723/wd/hub",`    
+
+        `"hubUrl":"http://127.0.0.1:4723/wd/hub",`   
+ 
 	`"automationName":"appium",`
+
 	`"platformName":"iOS",`
+
 	`"platformVersion":"9.2",`
+
 	`"deviceName":"iPhone 6",`
+
 	`"app":"",`
+
 	`"browserName":"ios",`
+
 	`"newCommandTimeout":"100",`
+
 	`"autoLaunch":true,`
+
 	`"language":"fr",`
+
 	`"locale":"",`
+
 	`"udid":"",`
+
 	`"orientation":"PORTRAIT",`
+
 	`"autoWebview":false,`
+
 	`"noReset":false,`
+
 	`"fullReset":false,	`
+
 	`"bundleId":"yourAppbundelID",`
+
 	`"androidPackage":"",`
+
 	`"appActivity":""`
+
 `}`
 
 Pease have a look on this link for more details : [Default-capabilities-flag](http://appium.io/slate/en/master/?ruby#the-default-capabilities-flag)
@@ -322,33 +463,62 @@ Pease have a look on this link for more details : [Default-capabilities-flag](ht
 ### poom.xml file
 
 `  <profiles> `
+
 `  <profile> `
+
 `  <id>P_Chrome-Local</id> `
+
 `  <activation> `
+
 `  <activeByDefault>true</activeByDefault> `
+
 `  </activation> `
+
 `  <properties> `
+
 `  <testConfig.xml>./src/main/resources/local-Chrome-testing.xml</testConfig.xml> `
+
 `  </properties> `
+
 `  </profile> `
+
 `  <profile> `
-`  <id>P_Firefox-Local</id> `
-`  <activation> `
-`  <activeByDefault>true</activeByDefault> `
-`  </activation> `
-`  <properties> `
-`  <testConfig.xml>./src/main/resources/local-Firefox-testing.xml</testConfig.xml> `
-`  </properties> `
+
+`      <id>P_Firefox-Local</id> `
+
+`      <activation> `
+
+`          <activeByDefault>true</activeByDefault> `
+
+`      </activation> `
+
+`      <properties> `
+
+`      <testConfig.xml>./src/main/resources/local-Firefox-testing.xml</testConfig.xml> `
+
+`      </properties> `
+
 `  </profile> `
+
 `  <profile> `
-`  <id>P_Chrome-Prod</id> `
-`  <activation> `
-`  <activeByDefault>true</activeByDefault> `
-`  </activation> `
-`  <properties> `
-`  <testConfig.xml>./src/main/resources/prod-Chrome-testing.xml</testConfig.xml> `
-`  </properties> `
+
+`      <id>P_Chrome-Prod</id> `
+
+`      <activation> `
+
+`          <activeByDefault>true</activeByDefault> `
+
+`      </activation> `
+
+
+`      <properties> `
+
+`      <testConfig.xml>./src/main/resources/prod-Chrome-testing.xml</testConfig.xml> `
+
+`      </properties> `
+
 `  </profile> `
+
 `  </profiles>`
 
 To remember :
