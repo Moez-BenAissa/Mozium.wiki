@@ -177,31 +177,29 @@ The poom.xml file will define profiles that will point to the XMLs file. This co
 
 ### execution testNg file
 
-`<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd" > `
-`<suite thread-count="4" verbose="0" name="Local Test suite [test suite]" `
-`parallel="tests"> `
-`<listeners>`
+`  <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd" > `
+`  <suite thread-count="4" verbose="0" name="Local Test suite [test suite]" `
+`  parallel="tests"> `
+`  <listeners>`
 	`<listener class-name="com.mozium.core.session.ExecutionManager" />`
 	`<listener class-name="com.mozium.core.session.TestManager" />`
 	`<listener class-name="org.uncommons.reportng.HTMLReporter" />`
 	`<listener class-name="org.uncommons.reportng.JUnitXMLReporter" />`
-`</listeners>`
-
-`<parameter name="configfile" `
-`value="./com/mozium/framework/config/Chrome-local-config.json"></parameter> `
-<parameter name="protocol" value="selenium" />
-
-`<test name="TestGoogle"> `
-`<classes> `
-`<class name="com.mozium.google.tests.search.TestGoogleSearch"> `
-`<methods> `
-`<include name="testSearch"></include> `
-`<include name="testOpenAccorSite"></include> `
-`</methods> `
-`</class> `
-`</classes> `
-`</test> `
-`</suite>`
+`  </listeners>`
+`  <parameter name="configfile" `
+`  value="./com/mozium/framework/config/Chrome-local-config.json"></parameter> `
+`  <parameter name="protocol" value="selenium" />`
+`  <test name="TestGoogle">`
+`  <classes>`
+`  <class name="com.mozium.google.tests.search.TestGoogleSearch">`
+`  <methods> `
+`  <include name="testSearch"></include>`
+`  <include name="testOpenAccorSite"></include>`
+`  </methods>`
+`  </class>`
+`  </classes>`
+`  </test>`
+`  </suite>`
 
 To remember :
 * This configuration file fully uses TestNG format.
@@ -223,8 +221,7 @@ To remember :
     `"generateTechnicalDoc" : false,`
     `"extentx" : false,`
     `"verbose" : false,`
-	`"hubUrl":"http://localhost:4444/wd/hub",`
-	
+	`"hubUrl":"http://localhost:4444/wd/hub",`	
     `"browserName":"chrome",`
     `"version":null,`
     `"platform":"ANY",`
@@ -251,19 +248,20 @@ To remember :
 * proxyUrl quand on a un proxy pour accéder à notre application à tester on le spécifie dans ce paramètre
 
 Followin two examlpes of Mobile config. Don't forget to change your protocole to appium.
+
 Android : 
+
 `{`
-    `"driverType":"androidDriver",`
-    `"timeOut": 40,`
-    `"retryTestingCount":1,`
-    `"highlightActiveElement":false,`
-    `"localExecution": true,`
-    `"generateFunctionalDoc" : false,`
-    `"generateTechnicalDoc" : false,`
-    `"extentx" : false,`
-    `"verbose" : false, `
-    `"hubUrl":"http://localhost:4723/wd/hub",`
-    
+        `"driverType":"androidDriver",`
+        `"timeOut": 40,`
+        `"retryTestingCount":1,`
+        `"highlightActiveElement":false,`
+        `"localExecution": true,`
+        `"generateFunctionalDoc" : false,`
+        `"generateTechnicalDoc" : false,`
+        `"extentx" : false,`
+        `"verbose" : false, `
+        `"hubUrl":"http://localhost:4723/wd/hub",`    
 	`"automationName":"appium",`
 	`"platformName":"Android",`
 	`"platformVersion":"",`
@@ -287,18 +285,18 @@ Android :
 `}`
 
 IOS : 
+
 `{`
-    `"driverType":"iosDriver",`
-    `"timeOut": 40, `
-    `"retryTestingCount":1,`
-    `"highlightActiveElement":false,`
-    `"localExecution": true,`
-    `"generateFunctionalDoc" : false,`
-    `"generateTechnicalDoc" : false,`
-    `"extentx" : false,`
-    `"verbose" : false, `
-    `"hubUrl":"http://127.0.0.1:4723/wd/hub",`
-    
+        `"driverType":"iosDriver",`
+        `"timeOut": 40, `
+        `"retryTestingCount":1,`
+        `"highlightActiveElement":false,`
+        `"localExecution": true,`
+        `"generateFunctionalDoc" : false,`
+        `"generateTechnicalDoc" : false,`
+        `"extentx" : false,`
+        `"verbose" : false, `
+        `"hubUrl":"http://127.0.0.1:4723/wd/hub",`    
 	`"automationName":"appium",`
 	`"platformName":"iOS",`
 	`"platformVersion":"9.2",`
@@ -323,39 +321,35 @@ Pease have a look on this link for more details : [Default-capabilities-flag](ht
 
 ### poom.xml file
 
-`<profiles> `
-
-`<profile> `
-`<id>P_Chrome-Local</id> `
-`<activation> `
-`<activeByDefault>true</activeByDefault> `
-`</activation> `
-`<properties> `
-`<testConfig.xml>./src/main/resources/local-Chrome-testing.xml</testConfig.xml> `
-`</properties> `
-`</profile> `
-
-`<profile> `
-`<id>P_Firefox-Local</id> `
-`<activation> `
-`<activeByDefault>true</activeByDefault> `
-`</activation> `
-`<properties> `
-`<testConfig.xml>./src/main/resources/local-Firefox-testing.xml</testConfig.xml> `
-`</properties> `
-`</profile> `
-
-`<profile> `
-`<id>P_Chrome-Prod</id> `
-`<activation> `
-`<activeByDefault>true</activeByDefault> `
-`</activation> `
-`<properties> `
-`<testConfig.xml>./src/main/resources/prod-Chrome-testing.xml</testConfig.xml> `
-`</properties> `
-`</profile> `
-
-`</profiles>`
+`  <profiles> `
+`  <profile> `
+`  <id>P_Chrome-Local</id> `
+`  <activation> `
+`  <activeByDefault>true</activeByDefault> `
+`  </activation> `
+`  <properties> `
+`  <testConfig.xml>./src/main/resources/local-Chrome-testing.xml</testConfig.xml> `
+`  </properties> `
+`  </profile> `
+`  <profile> `
+`  <id>P_Firefox-Local</id> `
+`  <activation> `
+`  <activeByDefault>true</activeByDefault> `
+`  </activation> `
+`  <properties> `
+`  <testConfig.xml>./src/main/resources/local-Firefox-testing.xml</testConfig.xml> `
+`  </properties> `
+`  </profile> `
+`  <profile> `
+`  <id>P_Chrome-Prod</id> `
+`  <activation> `
+`  <activeByDefault>true</activeByDefault> `
+`  </activation> `
+`  <properties> `
+`  <testConfig.xml>./src/main/resources/prod-Chrome-testing.xml</testConfig.xml> `
+`  </properties> `
+`  </profile> `
+`  </profiles>`
 
 To remember :
 * Configuration profiles will be used when launching the tests via mvn test -p Profile
@@ -418,19 +412,14 @@ In each job you can add for example an HTML desription to add references to the 
     `text-decoration: none;`
     `display: inline-block;`
 `}`
-
-
 `.report:hover, .report:active {`
     `background-color: #ff8336;`
 `}`
 `</style>`
 `</head>`
 `<body>`
-
 `<pre>`
-
 `This job test the project <strong>MyCompany-WebSite-project</strong>  project. `
-
 `The context exection is  : `
 `{`
   `<strong>Laguage </strong>     = fr`
@@ -438,14 +427,11 @@ In each job you can add for example an HTML desription to add references to the 
   `<strong>environment </strong> = recette`
   `<strong>country</strong>      = france`
 `}`
-
 `Below the execution results links : `
-
 `</pre>`
   `<a class="report" href = "ws/Myproject/target/extent-reports/MyExtenReportName.html" target="_blank" stype=""> Extent Report </a>`
   `<a class="report" href = "ws/Myproject/target/surefire-reports/html/index.html" target="_blank" stype=""> ReportNg Report </a>`
   `<a class="report" href = "ws/Myproject/target/documentationFunc" target="_blank" stype=""> Functional docs </a>`
   `<a class="report" href = "ws/Myproject/target/documentationTech" target="_blank" stype=""> Technical docs </a>`
-
 `</body>`
 `</html>`
