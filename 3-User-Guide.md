@@ -229,6 +229,7 @@ The poom.xml file will define profiles that will point to the XMLs file. This co
 `  parallel="tests"> `
 
 `  <listeners>`
+
 	`<listener class-name="com.mozium.core.session.ExecutionManager" />`
 
 	`<listener class-name="com.mozium.core.session.TestManager" />`
@@ -571,37 +572,71 @@ Jenkins is only the CI tool. It uses Mozium like in locally. I recommand just to
 In each job you can add for example an HTML desription to add references to the generated reports : 
 
 `<!DOCTYPE html>`
+
 `<html>`
+
 `<head>`
+
 `<style>`
+
 `.report:link, .report:visited {`
+
     `background-color: green ;`
+
     `color: white;`
+
     `padding: 14px 25px;`
+
     `text-align: center;`
+
     `text-decoration: none;`
+
     `display: inline-block;`
+
 `}`
+
 `.report:hover, .report:active {`
+
     `background-color: #ff8336;`
+
 `}`
+
 `</style>`
+
 `</head>`
+
 `<body>`
+
 `<pre>`
+
 `This job test the project <strong>MyCompany-WebSite-project</strong>  project. `
+
 `The context exection is  : `
+
 `{`
+
   `<strong>Laguage </strong>     = fr`
+
   `<strong>browSermode </strong> = desktop`
+
   `<strong>environment </strong> = recette`
+
   `<strong>country</strong>      = france`
+
 `}`
+
 `Below the execution results links : `
+
 `</pre>`
+
   `<a class="report" href = "ws/Myproject/target/extent-reports/MyExtenReportName.html" target="_blank" stype=""> Extent Report </a>`
+
   `<a class="report" href = "ws/Myproject/target/surefire-reports/html/index.html" target="_blank" stype=""> ReportNg Report </a>`
+
   `<a class="report" href = "ws/Myproject/target/documentationFunc" target="_blank" stype=""> Functional docs </a>`
+
   `<a class="report" href = "ws/Myproject/target/documentationTech" target="_blank" stype=""> Technical docs </a>`
+
 `</body>`
+
 `</html>`
