@@ -36,48 +36,33 @@ The execution will include this test : local_exec.xml, wich include the Mozium c
 
 ## Test class
 
-`package com.google.tests.search; `
+```java
+package com.google.tests.search; 
 
-`import org.testng.annotations.Test; `
+import org.testng.annotations.Test; 
+import com.mozium.myProject.pages.GooglePage; 
+import com.mozium.api.*; 
 
-`import com.mozium.myProject.pages.GooglePage; `
+public class TestGoogleSearch {
+@InjectData(json = "./data/google/data-searchGoogle.json")
+@Test(groups = "Google", description = "test the search google page")
+  public void testSearch() {
+    new GooglePage().
+    openPage().
+    search(). 
+   verifyResult(); 
+  }
 
-`import com.mozium.api.*; `
-
-`public class TestGoogleSearch { `
-
-`@InjectData(json = "./data/google/data-searchGoogle.json") `
-
-`@Test(groups = "Google", description = "test the search google page") `
-
-`public void testSearch() { `
-
-   `new GooglePage(). `
-
-   `openPage(). `
-
-   `search(). `
-
-   `verifyResult(); `
-
-`} `
-
-`@InjectData(json = "./data/google/googleSearchAccor.json") `
-
-`@Test(groups = "Google", description = "test the search google page") `
-
-`public void testOpenAccorSite(){ `
-
-  `new GooglePage(). `
-
-  `openPage(). `
-
-  `findAccor().`
-
-  `gotoAccor(); `
-
-`} `
-`}`
+ @InjectData(json = "./data/google/googleSearchAccor.json")
+ @Test(groups = "Google", description = "test the search google page")
+ public void testOpenAccorSite(){ `
+   new GooglePage().
+   openPage().
+   findAccor().
+   gotoAccor();
+ }
+}
+```
 
 To remember :
 
