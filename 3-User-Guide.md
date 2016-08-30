@@ -8,16 +8,16 @@ Following the project installation section our project will have this structure 
  >            ---------resources
  > 
  >            ---------------data : all the json data config
-> 
->            ---------------com/mozium/framework/config : all the config json files
-> 
->            ---------------executions : all the testNg files
-> 
->            ---------------execution/local: used to add local testNg config.Add .ignore to dont commit it
-> 
->----tests
-> 
->            ----- com.mozium.myProjectName.tests : here all the tests of your project
+ > 
+ >            ---------------com/mozium/framework/config : all the config json files
+ > 
+ >            ---------------executions : all the testNg files
+ > 
+ >            ---------------execution/local: used to add local testNg config.Add .ignore to dont commit it
+ > 
+ >----tests
+ > 
+ >            ----- com.mozium.myProjectName.tests : here all the tests of your project
 
 # How to add a test?
 Lets take the example to add new test that do search on google page.
@@ -77,79 +77,50 @@ By returning the page on every page of method, we can chain all steps in a singl
 
 A page is like a POJO or a bean. It has attributes that correspond to the HTML components used by the test and methods corresponding to behavior of the page.
 
+```java
+package com.google.pages;
+import com.mozium.api.* 
+public class GoogleHomePage extends MoziumWebPage {
 
-`package com.google.pages; `
+ @WebLocator(identifier = "q", selector = Selector.name, value = "#searchedKey")
+ private MoziumWebElement input_Search;
+ @WebLocator(identifier = "btnG", selector = Selector.name)
+ private MoziumWebElement btn_Search;
+ @WebLocator(identifier = "//*[@id='vs0p1']", selector = Selector.xpath)
+ private MoziumWebElement link_Accor;
 
-`import com.mozium.api.* `
+ @Override 
+ public String getUrl() {
+   return "http://www.google.com";
+ } 
 
-`public class GoogleHomePage extends MoziumWebPage { `
+ public GooglePage openPage() {
+   Navigator.openUrl(getUrl());
+   return this;
+ }
 
-`@WebLocator(identifier = "q", selector = Selector.name, value = "#searchedKey") `
+public GooglePage search() { 
+ input_Search.type(); 
+ btn_Search.click(); 
+ return this;
+} 
 
-`private MoziumWebElement input_Search; `
+public void verifyResult() {
+ // first way used fir condional case 
+ boolean isPresent = MoziumLocalisationHelper.isElementPresent(input_Search); 
+ if(isPresent){ //do some thing}
+ // second way : assertions will crash the test in negative case 
+ Assertion.assertElementPresent(input_Search); 
+ Assertion.assertElementPresent(input_Search, "add here your log information, used in the report"); 
+ Assertion.assertEqualsToElementValue(input_Search, "Moez Ben Aissa"); 
+ Assertion.assertEqualsToElementAttribut(input_Search, "class", "gsfi"); 
+ Assertion.assertTextPresent("#searchedKey"); 
+ // third way : verification will not crash the test in negative case, it will just add a log line in the report 
+ Assertion.verifyElementPresent(input_Search, " your log information"); 
+} 
 
-`@WebLocator(identifier = "btnG", selector = Selector.name) `
-
-`private MoziumWebElement btn_Search; `
-
-`@WebLocator(identifier = "//*[@id='vs0p1']", selector = Selector.xpath) `
-
-`private MoziumWebElement link_Accor; `
-
-
-`@Override `
-
-`public String getUrl() { `
-
-`return "http://www.google.com"; `
-
-`} `
-
-`public GooglePage openPage() { `
-
-`Navigator.openUrl(getUrl()); `
-
-`return this; `
-
-`} `
-
-`public GooglePage search() { `
-
-`input_Search.type(); `
-
-`btn_Search.click(); `
-
-`return this; `
-
-`} `
-
-`public void verifyResult() { `
-
-`// first way used fir condional case `
-
-`boolean isPresent = MoziumLocalisationHelper.isElementPresent(input_Search); `
-
-` if(isPresent){ //do some thing}`
-
-`// second way : assertions will crash the test in negative case `
-
-`Assertion.assertElementPresent(input_Search); `
-
-`Assertion.assertElementPresent(input_Search, "add here your log information, used in the report"); `
-
-`Assertion.assertEqualsToElementValue(input_Search, "Moez Ben Aissa"); `
-
-`Assertion.assertEqualsToElementAttribut(input_Search, "class", "gsfi"); `
-
-`Assertion.assertTextPresent("#searchedKey"); `
-
-`// third way : verification will not crash the test in negative case, it will just add a log line in the report `
-
-`Assertion.verifyElementPresent(input_Search, " your log information"); `
-
-`} `
-
-`}`
+}
+```
 
 Building a page is very simple but it is very important to do it correctly.
 
@@ -177,17 +148,15 @@ To remember :
 * That's all. Assertions and other classes are used as same.
 
 ## data file
-`{ `
 
-`"fr":{`
-
-      `"searchedKey":"google", `
-
-      `"KeyTest":"test" `
-
-   `}`
-
-`}`
+```json
+{ 
+"fr":{
+     "searchedKey":"google", 
+     "KeyTest":"test"
+   }
+}
+```
 
 To remember :
 * The data file format is Json
@@ -207,51 +176,32 @@ The poom.xml file will define profiles that will point to the XMLs file. This co
 
 ### execution testNg file
 
-`  <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd" > `
+```xml
+ <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd" > 
+ <suite thread-count="4" verbose="0" name="Local Test suite [test suite]" parallel="tests"> 
+<listeners>
+   <listener class-name="com.mozium.core.session.ExecutionManager" />
+   <listener class-name="com.mozium.core.session.TestManager" />
+   <listener class-name="org.uncommons.reportng.HTMLReporter" />
+   <listener class-name="org.uncommons.reportng.JUnitXMLReporter" />
+</listeners>
+<parameter name="configfile" value="./com/mozium/framework/config/Chrome-local-config.json"/>
+<parameter name="protocol" value="selenium" />
 
-`  <suite thread-count="4" verbose="0" name="Local Test suite [test suite]" `
+<test name="TestGoogle">
 
-`  parallel="tests"> `
+ <classes>
+   <class name="com.mozium.google.tests.search.TestGoogleSearch">
+   <methods>
+      <include name="testSearch"></include>
+      <include name="testOpenAccorSite"></include>
+    </methods>
+   </class>
+ </classes>
+</test>`
 
-`  <listeners>`
-
-	`<listener class-name="com.mozium.core.session.ExecutionManager" />`
-
-	`<listener class-name="com.mozium.core.session.TestManager" />`
-
-	`<listener class-name="org.uncommons.reportng.HTMLReporter" />`
-
-	`<listener class-name="org.uncommons.reportng.JUnitXMLReporter" />`
-
-`  </listeners>`
-
-`  <parameter name="configfile" `
-
-`  value="./com/mozium/framework/config/Chrome-local-config.json"></parameter> `
-
-`  <parameter name="protocol" value="selenium" />`
-
-`  <test name="TestGoogle">`
-
-`  <classes>`
-
-`  <class name="com.mozium.google.tests.search.TestGoogleSearch">`
-
-`  <methods> `
-
-`  <include name="testSearch"></include>`
-
-`  <include name="testOpenAccorSite"></include>`
-
-`  </methods>`
-
-`  </class>`
-
-`  </classes>`
-
-`  </test>`
-
-`  </suite>`
+</suite>
+```
 
 To remember :
 * This configuration file fully uses TestNG format.
@@ -263,41 +213,26 @@ To remember :
 → This configuration is for for identification tests that will include. for details see the TestNG format.
 
 ### Mozium configuration file
+```json
+{
+    "driverType":"webDriver",
+    "timeOut": 10,
+    "retryTestingCount":1,
+    "highlightActiveElement": false,
+    "localExecution": true,
+    "generateFunctionalDoc" : false,
+    "generateTechnicalDoc" : false,
+    "extentx" : false,
+    "verbose" : false,
+    "hubUrl":"http://localhost:4444/wd/hub",	
+    "browserName":"chrome",
+    "version":null,
+    "platform":"ANY",
+    "startUrl":"http://www.accorhotels.com/fr/france/index.shtml",
+    "proxyUrl":"http://yourProxyURl"
 
-`{`
-
-    `"driverType":"webDriver",`
-
-    `"timeOut": 10,`
-
-    `"retryTestingCount":1,`
-
-    `"highlightActiveElement": false,`
-
-    `"localExecution": true,`
-
-    `"generateFunctionalDoc" : false,`
-
-    `"generateTechnicalDoc" : false,`
-
-    `"extentx" : false,`
-
-    `"verbose" : false,`
-
-    `"hubUrl":"http://localhost:4444/wd/hub",`	
-
-    `"browserName":"chrome",`
-
-    `"version":null,`
-
-    `"platform":"ANY",`
-
-    `"startUrl":"http://www.accorhotels.com/fr/france/index.shtml",`
-
-    `"proxyUrl":"http://yourProxyURl"`
-
-`}`
- 
+}
+``` 
 To remember :
 * This example is just for the web.
 * The format of the configuration file is json
@@ -318,194 +253,114 @@ To remember :
 Followin two examlpes of Mobile config. Don't forget to change your protocole to appium.
 
 Android : 
+```json
+{
+        "driverType":"androidDriver",
+        "timeOut": 40,
+        "retryTestingCount":1,
+        "highlightActiveElement":false,
+        "localExecution": true,
+        "generateFunctionalDoc" : false,
+        "generateTechnicalDoc" : false,
+        "extentx" : false,
+        "verbose" : false, 
+        "hubUrl":"http://localhost:4723/wd/hub",  
+	"automationName":"appium",
+	"platformName":"Android",
+        "platformVersion":"",
+	"deviceName":"Nexus 4",
+	"app":"",
+	"browserName":"",
+	"newCommandTimeout":"100",
+	"autoLaunch":true,
+	"language":"fr",
+	"locale":"",
+	"udid":"yourID",
+	"orientation":"PORTRAIT",
+	"autoWebview":true,
+	"noReset":false,
+        "fullReset":false,	
+        "bundleId":"",
+	"androidPackage":"yourAndroidPackage",
+	"appActivity":"yourAndroidAppActivity",
+	"unicodekeyboard":"true",
+	"resetkeyboard":"true"
 
-`{`
-
-        `"driverType":"androidDriver",`
-
-        `"timeOut": 40,`
-
-        `"retryTestingCount":1,`
-
-        `"highlightActiveElement":false,`
-
-        `"localExecution": true,`
-
-        `"generateFunctionalDoc" : false,`
-
-        `"generateTechnicalDoc" : false,`
-
-        `"extentx" : false,`
-
-        `"verbose" : false, `
-
-        `"hubUrl":"http://localhost:4723/wd/hub",`   
- 
-	`"automationName":"appium",`
-
-	`"platformName":"Android",`
-
-	`"platformVersion":"",`
-
-	`"deviceName":"Nexus 4",`
-
-	`"app":"",`
-
-	`"browserName":"",`
-
-	`"newCommandTimeout":"100",`
-
-	`"autoLaunch":true,`
-
-	`"language":"fr",`
-
-	`"locale":"",`
-
-	`"udid":"yourID",`
-
-	`"orientation":"PORTRAIT",`
-
-	`"autoWebview":true,`
-
-	`"noReset":false,`
-
-	`"fullReset":false,	`
-
-	`"bundleId":"",`
-
-	`"androidPackage":"yourAndroidPackage",`
-
-	`"appActivity":"yourAndroidAppActivity",`
-
-	`"unicodekeyboard":"true",`
-
-	`"resetkeyboard":"true"`
-
-`}`
+}
+```
 
 IOS : 
 
-`{`
-        `"driverType":"iosDriver",`
+```json
 
-        `"timeOut": 40, `
+{
+        "driverType":"iosDriver",
+        "timeOut": 40, 
+        "retryTestingCount":1,
+        "highlightActiveElement":false,
+        "localExecution": true,
+        "generateFunctionalDoc" : false,
+        "generateTechnicalDoc" : false,
+        "extentx" : false,
+        "verbose" : false, 
+        "hubUrl":"http://127.0.0.1:4723/wd/hub", 
+        "automationName":"appium",
+	"platformName":"iOS",
+	"platformVersion":"9.2",
+	"deviceName":"iPhone 6",
+	"app":"",
+        "browserName":"ios",
+	"newCommandTimeout":"100",
+        "autoLaunch":true,
+	"language":"fr",
+	"locale":"",
+        "udid":"",
+	"orientation":"PORTRAIT",
+	"autoWebview":false,
+	"noReset":false,
+	"fullReset":false,	
+	"bundleId":"yourAppbundelID",
+	"androidPackage":"",
+	"appActivity":""
 
-        `"retryTestingCount":1,`
-
-        `"highlightActiveElement":false,`
-
-        `"localExecution": true,`
-
-        `"generateFunctionalDoc" : false,`
-
-        `"generateTechnicalDoc" : false,`
-
-        `"extentx" : false,`
-
-        `"verbose" : false, `
-
-        `"hubUrl":"http://127.0.0.1:4723/wd/hub",`   
- 
-	`"automationName":"appium",`
-
-	`"platformName":"iOS",`
-
-	`"platformVersion":"9.2",`
-
-	`"deviceName":"iPhone 6",`
-
-	`"app":"",`
-
-	`"browserName":"ios",`
-
-	`"newCommandTimeout":"100",`
-
-	`"autoLaunch":true,`
-
-	`"language":"fr",`
-
-	`"locale":"",`
-
-	`"udid":"",`
-
-	`"orientation":"PORTRAIT",`
-
-	`"autoWebview":false,`
-
-	`"noReset":false,`
-
-	`"fullReset":false,	`
-
-	`"bundleId":"yourAppbundelID",`
-
-	`"androidPackage":"",`
-
-	`"appActivity":""`
-
-`}`
+}
+```
 
 Pease have a look on this link for more details : [Default-capabilities-flag](http://appium.io/slate/en/master/?ruby#the-default-capabilities-flag)
 
 ### poom.xml file
 
-`  <profiles> `
-
-`  <profile> `
-
-`  <id>P_Chrome-Local</id> `
-
-`  <activation> `
-
-`  <activeByDefault>true</activeByDefault> `
-
-`  </activation> `
-
-`  <properties> `
-
-`  <testConfig.xml>./src/main/resources/local-Chrome-testing.xml</testConfig.xml> `
-
-`  </properties> `
-
-`  </profile> `
-
-`  <profile> `
-
-`      <id>P_Firefox-Local</id> `
-
-`      <activation> `
-
-`          <activeByDefault>true</activeByDefault> `
-
-`      </activation> `
-
-`      <properties> `
-
-`      <testConfig.xml>./src/main/resources/local-Firefox-testing.xml</testConfig.xml> `
-
-`      </properties> `
-
-`  </profile> `
-
-`  <profile> `
-
-`      <id>P_Chrome-Prod</id> `
-
-`      <activation> `
-
-`          <activeByDefault>true</activeByDefault> `
-
-`      </activation> `
-
-
-`      <properties> `
-
-`      <testConfig.xml>./src/main/resources/prod-Chrome-testing.xml</testConfig.xml> `
-
-`      </properties> `
-
-`  </profile> `
-
-`  </profiles>`
+```xml
+ <profiles>
+   <profile> 
+     <id>P_Chrome-Local</id> 
+     <activation> 
+     <activeByDefault>true</activeByDefault> 
+     </activation> 
+     <properties> 
+        <testConfig.xml>./src/main/resources/local-Chrome-testing.xml</testConfig.xml> 
+     </properties> 
+   </profile> 
+  <profile> 
+      <id>P_Firefox-Local</id> 
+      <activation> 
+          <activeByDefault>true</activeByDefault> 
+      </activation> 
+      <properties> 
+         <testConfig.xml>./src/main/resources/local-Firefox-testing.xml</testConfig.xml> 
+      </properties> 
+    </profile>
+    <profile> 
+      <id>P_Chrome-Prod</id> 
+      <activation> 
+          <activeByDefault>true</activeByDefault> 
+      </activation> 
+      <properties>
+        <testConfig.xml>./src/main/resources/prod-Chrome-testing.xml</testConfig.xml> 
+      </properties> 
+  </profile> 
+</profiles>
+```
 
 To remember :
 * Configuration profiles will be used when launching the tests via mvn test -p Profile
@@ -520,7 +375,9 @@ Launch tests using the eclipse plugin.
 Launch tests using maven : mvn clean test
 ## Using Jenkins
 Launch tests via jenkins using mvn too with more params like : 
-`clean test -PGoogleSearchTests  -Denvironment="prod" -Dmaven.clean.failOnError=false -Dbrowsermode="smartphone" `-Dlanguage="fr" ....`
+```Maven
+clean test -PGoogleSearchTests  -Denvironment="prod" -Dmaven.clean.failOnError=false -Dbrowsermode="smartphone" -Dlanguage="fr" ....
+```
 
 # How to Analyse reports?
 There are many ways to analyse the failed tests. 
@@ -556,72 +413,45 @@ One other strong feature in this report is the archive of the reports : already 
 Jenkins is only the CI tool. It uses Mozium like in locally. I recommand just to orgenize your jobs by context of executions. and to build a monitoring view in order to have a global dashboard of your tests.
 In each job you can add for example an HTML desription to add references to the generated reports : 
 
-`<!DOCTYPE html>`
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+.report:link, .report:visited {
+    background-color: green ;
+    color: white;
+    padding: 14px 25px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+}
 
-`<html>`
+.report:hover, .report:active {
+    background-color: #ff8336``}
 
-`<head>`
+</style>
 
-`<style>`
+</head>
+<body>
+<pre>
+This job test the project <strong>MyCompany-WebSite-project</strong>  project. 
 
-`.report:link, .report:visited {`
+The context exection is  : 
 
-    `background-color: green ;`
+{
+  <strong>Laguage </strong>     = fr
+  <strong>browSermode </strong> = desktop
+  <strong>environment </strong> = recette
+  <strong>country</strong>      = france
+}
 
-    `color: white;`
-
-    `padding: 14px 25px;`
-
-    `text-align: center;`
-
-    `text-decoration: none;`
-
-    `display: inline-block;`
-
-`}`
-
-`.report:hover, .report:active {`
-
-    `background-color: #ff8336;`
-
-`}`
-
-`</style>`
-
-`</head>`
-
-`<body>`
-
-`<pre>`
-
-`This job test the project <strong>MyCompany-WebSite-project</strong>  project. `
-
-`The context exection is  : `
-
-`{`
-
-  `<strong>Laguage </strong>     = fr`
-
-  `<strong>browSermode </strong> = desktop`
-
-  `<strong>environment </strong> = recette`
-
-  `<strong>country</strong>      = france`
-
-`}`
-
-`Below the execution results links : `
-
-`</pre>`
-
-  `<a class="report" href = "ws/Myproject/target/extent-reports/MyExtenReportName.html" target="_blank" stype=""> Extent Report </a>`
-
-  `<a class="report" href = "ws/Myproject/target/surefire-reports/html/index.html" target="_blank" stype=""> ReportNg Report </a>`
-
-  `<a class="report" href = "ws/Myproject/target/documentationFunc" target="_blank" stype=""> Functional docs </a>`
-
-  `<a class="report" href = "ws/Myproject/target/documentationTech" target="_blank" stype=""> Technical docs </a>`
-
-`</body>`
-
-`</html>`
+Below the execution results links : 
+</pre>
+  <a class="report" href = "ws/Myproject/target/extent-reports/MyExtenReportName.html" target="_blank" stype=""> Extent Report </a>
+  <a class="report" href = "ws/Myproject/target/surefire-reports/html/index.html" target="_blank" stype=""> ReportNg Report </a>
+  <a class="report" href = "ws/Myproject/target/documentationFunc" target="_blank" stype=""> Functional docs </a>
+  <a class="report" href = "ws/Myproject/target/documentationTech" target="_blank" stype=""> Technical docs </a>
+</body>
+</html>
+```
