@@ -1,23 +1,17 @@
 Following the project installation section our project will have this structure : 
- > ----main
- >
- >            ----- java
- >
- >            ---------com.mozium.myProjectName.pages : here we put all the pages
- > 
- >            ---------resources
- > 
- >            ---------------data : all the json data config
- > 
- >            ---------------com/mozium/framework/config : all the config json files
- > 
- >            ---------------executions : all the testNg files
- > 
- >            ---------------execution/local: used to add local testNg config.Add .ignore to dont commit it
- > 
- >----tests
- > 
- >            ----- com.mozium.myProjectName.tests : here all the tests of your project
+```text
+ ----main
+            ----- java
+            ---------com.mozium.myProjectName.pages : here we put all the pages
+            ---------resources
+            ---------------data : all the json data config 
+            ---------------com/mozium/framework/config : all the config json files 
+            ---------------executions : all the testNg files 
+            ---------------execution/local: used to add local testNg config.Add .ignore to dont commit it
+ ----tests
+  
+            ----- com.mozium.myProjectName.tests : here all the tests of your project
+```
 
 # How to add a test?
 Lets take the example to add new test that do search on google page.
