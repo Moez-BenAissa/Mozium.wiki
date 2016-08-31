@@ -30,28 +30,34 @@ MoziumClick.clickOnListByText(destinationAutoCompletList, "myDestination");
 # Click on sub element
 
 # Which wait to use?
-  > it not recommanded to use Wait.implicitWait(15000)
+  > it is not recommanded to use Wait.implicitWait(15) but in some cases we do it to synchronse
 
-try in stead : 
->  int i = 0;
->  while(MoziumLocalisationHelper.isElementNotPresent(msg_box) && i<5){
-> 	Wait.implicitWait(5000);
-> 	i++;
-> }
+Try folowing in stead (dynamic wait): 
 
-### Wait element which should be present with config timeout
-
-`Wait.waitUntilVisibleElement(optionsTotalPrice)`
-
+```java
+  int i = 0;
+  while(MoziumLocalisationHelper.isElementNotPresent(msg_box) && i<5){
+ 	Wait.implicitWait(5);
+ 	i++;
+ }
+```
+### Wait element which should be present with configured timeout
+```java
+Wait.waitUntilVisibleElement(optionsTotalPrice)
+```
 ### Wait element which should be present with specific timemout
 
-`Wait.waitUntilVisibleElement(FastCheckIn_WaitPage, 30000)`
+```java
+Wait.waitUntilVisibleElement(FastCheckIn_WaitPage, 5)
+```
 
 ### Wait element for condition with specific timemout
-
+```java
 	if (Wait.waitUntilVisibleElement(input_cardNumber, 5, false)) {
 		completeForm(cardNumber, expirationMonth, expirationYear, securityCode);
 	}
+```
+
 # Add a dynamic element
 
 # Add logs
