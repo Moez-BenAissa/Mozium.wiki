@@ -78,16 +78,29 @@ MoziumLogger.log(this.getClass().getName(), "Bug raised when login", LogLevel.WA
 MoziumLogger.log(this.getClass().getName(), "Loose Session pb is not fixed yet", LogLevel.ERROR);
 
 // Fail, and Unknon, Passed, Failed are used by Mozium, Developper can use only Info Warning and Error
-
 ```
 # Asserts or verify?
+```java
+Assertion.assertElementIsNotPresent(link_logout);
+// The assertion stop the tests when it fails. They add too new line in the report. You can add your specific log.
+Assertion.assertElementIsNotPresent(link_logout, logout button is not displayed. The problem of last week can be back!);
 
-# Switch to Frame
+Assertion.verifyElementIsNotPresent(link_logout, logout button is not displayed. The problem of last week can be back!);
+// The verification will only send an error log in the report and dont stop tests when the assersion fails.
+// It is important to use verification when you have just to check the GUI and assertion when the you verify the total price for example.
+// The advantage of the verification is that is not stopping the tests and you can continue validating the rest of the //scenarion? You get the information in the report as errors. And you can filter to see them directlly.
 
-# Switch to Window
+```
 
 # IsElementPresent
-
+```java
+btn_element.isElementPresent();
+// This one is used to do some conditions in the code.
+Assert.isElementPresent();
+// this code is used to do the validation action as step of the scenario
+MoziumLocalisationHelper.isElementPrensent(btn_element);
+// This one is the same as the last one
+```
 # Manage Urls
 
 # Maps data dynamically 
