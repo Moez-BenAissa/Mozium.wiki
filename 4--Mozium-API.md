@@ -1,2 +1,2 @@
-Please follow the generated javaDoc : [JavaDoc](http://github.co/Ben-MBA/Mozium)
+Please follow the generated javaDoc : [JavaDoc](http://github.com/Ben-MBA/Mozium)
 
