@@ -123,7 +123,19 @@ JavaScriptExecutor.excuteJS(element, "your js code");
 JavaScriptExecutor.excuteJS(element, "your js code", arguments);
 ```
 
-#Upload a file
+# Upload a file
 ```java
 Navigator.uploadFile(element, filePath);
+```
+
+# keyboard
+```java
+// For web 
+KeyBoard.pressKey(Keys.A);
+// We can access Mouse too
+Mouse.moveToElement(element)
+
+// For Mobile
+keyBoard.hideKeyboard()
+TouchAction.scroll(direction)
 ```
