@@ -11,9 +11,29 @@ You should jsut have :
 Mozium should be deployed in the entreprise Nexus.  
 
 ## Instalations steps
-Step 1 : Create a Maven project in your eclipse.
+Step 1 : You can clone Mozium and use it directlly as reference or put it in company Nexus to deploy it and then uses it as librery. To do this second option you have to do two steps.
+     * Add to the poom.xml of Mozium folowing lines:
+       ```xml
+	<distributionManagement>
+		<repository>
+			<id>YourRepo-release-Name</id>
+			<url>http://NexusHost/nexus/content/repositories/YourRepo/</url>
+		</repository>
+		<snapshotRepository>
+			<id>YourRepo-snapshots-Name</id>
+			<url>http://NexusHost:9090/nexus/content/repositories/YourRepo/</url>
+		</snapshotRepository>
+		<site>
+			<id>SiteName-sftp-repository</id>
+			<url>scp://NexusName/local/tools/maven-stuff/maven-reports</url>
+		</site>
+	</distributionManagement>
+	
+       ```
+     * Add the setting.xml in your .m2 reporsitory. Here an example : [setting.xml](https://github.com/Ben-MBA/Mozium/wiki/setting.xml)
+Step 2 : Create a Maven project in your eclipse.
 
-Step 2 : Add dependecy of Mozium in your pom.xml
+Step 3 : Add dependecy of Mozium in your pom.xml
       > <dependency>
 >       <groupId>com.mozium</groupId>
 >       <artifactId>Mozium</artifactId>
