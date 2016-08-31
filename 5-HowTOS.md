@@ -17,14 +17,41 @@ The commented code is working but it is not the best way to do it. It verify tha
  String expectedDestination = MoziumDataMapper.mapData("#destination").toUpperCase();
  Assertion.assertTextPresent(expectedDestination);
 ```
-# Click on element options
+# Click on element 
 
 # Click on list of elements
+```java
+@AndroidLocator(identifier = "com.accor.appli.hybrid:id/search_result_title", selector = Selector.id)
+private MoziumMobileElement destinationAutoCompletList;
 
+MoziumClick.clickOnListByIndex(destinationAutoCompletList, 0);
+MoziumClick.clickOnListByText(destinationAutoCompletList, "myDestination");
+```
 # Click on sub element
 
 # Which wait to use?
+  > it not recommanded to use Wait.implicitWait(15000)
 
+try in stead : 
+>  int i = 0;
+>  while(MoziumLocalisationHelper.isElementNotPresent(msg_box) && i<5){
+> 	Wait.implicitWait(5000);
+> 	i++;
+> }
+
+### Wait element which should be present with config timeout
+
+`Wait.waitUntilVisibleElement(optionsTotalPrice)`
+
+### Wait element which should be present with specific timemout
+
+`Wait.waitUntilVisibleElement(FastCheckIn_WaitPage, 30000)`
+
+### Wait element for condition with specific timemout
+
+	if (Wait.waitUntilVisibleElement(input_cardNumber, 5, false)) {
+		completeForm(cardNumber, expirationMonth, expirationYear, securityCode);
+	}
 # Add a dynamic element
 
 # Add logs
