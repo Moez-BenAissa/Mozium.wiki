@@ -102,5 +102,28 @@ MoziumLocalisationHelper.isElementPrensent(btn_element);
 // This one is the same as the last one
 ```
 # Manage Urls
+```java
+String url = Navigator.getCurrentUrl();
+url.replace("http", "https");
+```
 
 # Maps data dynamically 
+```java
+String data = MoziumDataMapper.mapData("#keyJson");
+input_Element.type(data);
+```
+
+# JavaSript execution
+```java
+// execute absolut js code
+JavaScriptExecutor.excuteJS("your js code");
+// execute js code related to an element
+JavaScriptExecutor.excuteJS(element, "your js code");
+//execute js code on an element with args
+JavaScriptExecutor.excuteJS(element, "your js code", arguments);
+```
+
+#Upload a file
+```java
+Navigator.uploadFile(element, filePath);
+```
