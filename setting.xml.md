@@ -1,0 +1,64 @@
+```xml
+<settings>
+  <servers>
+
+    <server>
+      <id>tomcat</id>
+      <username>admin</username>
+      <password></password>
+      </server>
+      <server>
+      <id>ecom-release-repo</id>
+      <username>UserName</username>
+      <password>PassWord</password>
+      </server>
+      <server>
+      <id>ecom-all</id>
+      <username>UserName</username>
+      <password>PassWord</password>
+      </server>
+      <server>
+      <id>ecom-snapshots-repo</id>
+      <username>UserName</username>
+      <password>PassWord</password>
+    </server>
+    </servers>
+
+  <profiles>
+    <profile>
+      <id>normal</id>
+      <activation>
+        <activeByDefault>true</activeByDefault>
+      </activation>
+      <repositories>
+        <repository>
+          <id>ecom-all</id>
+          <name>ecom-all</name>
+          <url>http://NexusHost:9090/nexus/content/repositories/yourRepo/</url>
+          <releases>
+            <enabled>true</enabled>
+          </releases>
+          <snapshots>
+            <enabled>true</enabled>
+            <updatePolicy>always</updatePolicy>
+          </snapshots>
+        </repository>
+
+      </repositories>
+      <pluginRepositories>
+        <pluginRepository>
+          <id>ecom-all-repo</id>
+          <name>tars snapshots repository</name>
+          <url>http://NexusHost:9090/nexus/content/repositories/yourRepo/</url>
+          <releases>
+            <enabled>true</enabled>
+          </releases>
+          <snapshots>
+            <enabled>true</enabled>
+          </snapshots>
+        </pluginRepository>
+      </pluginRepositories>
+    </profile>
+  </profiles>
+</settings>
+```
