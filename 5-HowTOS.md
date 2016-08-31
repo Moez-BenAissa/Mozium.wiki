@@ -60,8 +60,26 @@ Wait.waitUntilVisibleElement(FastCheckIn_WaitPage, 5)
 
 # Add a dynamic element
 
+```java
+MoziumWebElement btn_element = new MoziumWebElement();
+ btn_element.setInputValue("#JsonDataValue");
+ btn_element.setVariableName(" btn_element");
+ btn_elemnt.setSelector(Selecotor.id);
+ btn_elemnt.setIdentifier("submit");
+
+ btn_elemnt.type();
+ btn_elemnt.click();
+```
 # Add logs
 
+```java
+MoziumLogger.log(this.getClass().getName(), "Sort reservation history by previous stays", LogLevel.INFO);
+MoziumLogger.log(this.getClass().getName(), "Bug raised when login", LogLevel.WARNING);
+MoziumLogger.log(this.getClass().getName(), "Loose Session pb is not fixed yet", LogLevel.ERROR);
+
+// Fail, and Unknon, Passed, Failed are used by Mozium, Developper can use only Info Warning and Error
+
+```
 # Asserts or verify?
 
 # Switch to Frame
