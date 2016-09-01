@@ -38,6 +38,25 @@ public class AccountPage extends MoziumMobilePage {
 ```
 # write a test
 ```java
+
+// test class is just a java class that contains a set of tests. It is like a suite of tests
+
+public class TestWebGeoServices {
+// a Test must have the annotation @Test of TestNg [Not Junit]
+// a Test should have @InjectData to inject the json data file in the test.
+// a Test is a sequence of instantiation of pages and call of there methods. We should be able to read the the functional steps of the test's scenario.
+    /**
+     * Add here test specification and used data [optional]
+     */
+    @InjectData(json = "./data/map/Data-L11.json")
+    @Test(groups = {"NotAuthenticated", "Geolocalisation"}, description = "RelatedJira or littel description")
+    public void testMapService() {
+
+        new ProductPage().openMapView();
+        new MapViewPage().verifyLocatorsPresent().closeMapView().verifyMapViewIsClosed();
+    }
+}
+
 ```
 # Verify that a text exists in the page
 
