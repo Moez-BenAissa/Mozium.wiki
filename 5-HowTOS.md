@@ -1,9 +1,44 @@
 This page aims to show some tricks and very useful or special cases.
 
 # Write a Page
+```java
+// for web case the page must extends the MoziumWebElement
 
+// the page must implement the MoziumWebPage and it is like a bean
+public class ContactForm extends MoziumWebPage {
+
+ // page's attributes 
+ @WebLocator(identifier = "companyID", selector = Selector.xpath)
+ private MoziumWebElement autoComplete_companyName;
+
+ // pages's methods retrun the instance of the page
+ public ConactForm(){
+  // add some statements
+  return this;
+ }
+}
+
+// for web case the page must extends the MoziumMobileElement
+
+// mobile page must extends the MoziumMobilePage
+public class AccountPage extends MoziumMobilePage {
+
+// attributes can be specified for Android and IOS
+  @IosLocator(identifier = "//UIANavigationBar[1]/UIAButton[@name='logout']", selector = Selector.xpath
+  @AndroidLocator(identifier = "com.accor.appli.hybrid:id/disconnectBtn", selector = Selector.id)
+  private MoziumMobileElement btn_disconnect;
+
+  public AccountPage verifyDetailOfLoyaltyCardBlock() {
+     // some statements
+     return this;
+  }
+}
+
+	
+```
 # write a test
-
+```java
+```
 # Verify that a text exists in the page
 
 The commented code is working but it is not the best way to do it. It verify that the text value of the text_destination is present in the page.This way is usefull in some case but is very sensible to modifications. So we can  do it easier by checking only the presence of the text in the page.
