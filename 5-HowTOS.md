@@ -18,7 +18,26 @@ The commented code is working but it is not the best way to do it. It verify tha
  Assertion.assertTextPresent(expectedDestination);
 ```
 # Click on element 
+```java
+//The click can be performed directlly from the element like the type or the select..;
+element.click();
 
+// but this kind of statement is not recommanded because you don't use the click of Mozium but you use the click of //Selenium
+moziumElement.getWebElement().click();
+
+// if you have a Mozium element that point on a list of elements and you want to click on the first element or all //elements
+
+int i = 0;
+while (i < options.getListElement().size()) {
+    MoziumWebElement option = options.getListElement()[i];
+    option.click(); 
+    i++;
+}
+// There are also a utility class that help click on multiple elements used more for Mobile cases
+MoziumClick.clickOnListByIndex(elementList, 0);
+MoziumClick.clickOnSubElement(elementListContainer, by);
+
+```
 # Click on list of elements
 ```java
 @AndroidLocator(identifier = "com.accor.appli.hybrid:id/search_result_title", selector = Selector.id)
@@ -28,7 +47,30 @@ MoziumClick.clickOnListByIndex(destinationAutoCompletList, 0);
 MoziumClick.clickOnListByText(destinationAutoCompletList, "myDestination");
 ```
 # Click on sub element
+```java
+@AndroidLocator(identifier = "com.accor.appli.hybrid:id/listView")
+protected MoziumMobileElement countryAutocompletListContainer;
+protected By countryAutocompletElementBy = By.className("android.widget.TextView");
 
+MoziumClick.clickOnSubElement(countryAutocompletListContainer, countryAutocompletElementBy);
+MoziumClick.clickOnSubElementListByIndex(countryAutocompletListContainer, countryAutocompletElementBy, 0);
+MoziumClick.clickOnSubElementListByText(countryAutocompletListContainer, countryAutocompletElementBy, "country");
+```
+
+# Use of list of elements
+
+```java
+// this is an example to collect all the labels of a given html interface
+private List<String> labelOption =  new ArrayList<String>();
+int i = 0;
+while (i < option_labels.getListElement().size()) {
+    MoziumWebElement option_label = option_labels
+           .setIdentifier("(//*[contains(@class, 'CLASS_NAME')])[" + String.valueOf(i + 1) + "]");
+    option_label.initializeWebElement(false);
+    labelOption.add(option_label.getWebElement().getText());
+    i++;
+}
+```
 # Which wait to use?
   > it is not recommanded to use Wait.implicitWait(15) but in some cases we do it to synchronse
 
