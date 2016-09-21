@@ -1,1 +1,1 @@
-Mozium, E2E Automation Test Framework web and Mobile
+Mozium, E2E Automation Test Framework for web and Mobile
