@@ -195,6 +195,7 @@ By command:
 
     appium --command-timeout "9999" --pre-launch --debug-log-spacing --platform-version "9.3" --platform-name "iOS" --app "/Users/YourUser/Downloads/YourApplication.app" --device-name "iPhone 6" --session-override --no-reset
 
+I advice to visit this video that shows how to launch Appium : https://help.testobject.com/docs/guides/appium-osx-ios/
 Please change the app location, device name, platform version according to your configuration.
 
 ####12. Configure from client for the remote case.
