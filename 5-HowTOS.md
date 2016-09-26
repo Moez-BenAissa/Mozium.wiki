@@ -235,3 +235,4 @@ Mouse.moveToElement(element)
 keyBoard.hideKeyboard()
 TouchAction.scroll(direction)
 ```
+# Adding specific actions before each tests : like logout if logged!
