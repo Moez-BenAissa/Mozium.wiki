@@ -7,7 +7,8 @@ In the xCode 8 above, Apple had removed UIAutomator so that Appium provided us a
   2. libimobiledevice - install using brew install libimobiledevice --HEAD
   3. ios-deploy - install using npm install -g ios-deploy
 
-![aaa](https://drive.google.com/file/d/0Bzqj368NClf8Q2dQUWVwQnp3a00/view?usp=sharing)
+![](https://drive.google.com/file/d/0Bzqj368NClf8Q2dQUWVwQnp3a00/view)
+
 ## Real Device
 
 	Configure WebDriverAgent
