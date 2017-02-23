@@ -40,8 +40,17 @@ Mozium Framework is a test automation for web applications covering the function
 Mozium also offers a set of analysis tools, reporting and investigation facility to support testing.
 
 # Global test design
+TestDesign : 
 
-here an image.
+![Test Design](https://github.com/Ben-MBA/Mozium/blob/master/TestDesign.png)
+
+Mozium Design: 
+
+![Mozium Design](https://github.com/Ben-MBA/Mozium/blob/master/MoziumDesign.png)
+
+Global Design: 
+
+![Global Design ](https://github.com/Ben-MBA/Mozium/blob/master/GlobalDesign.png)
 
 Two main layers will be set up to write the tests. The first encapsulates Mozium that wraps itself a set of software libraries. The second encapsulates the tests. This layer is composed of four parts:
 • Tests (were a result of functional tests)
@@ -52,7 +61,9 @@ Two main layers will be set up to write the tests. The first encapsulates Mozium
 
 # Plateform architecture
 
-image here
+Global Test Lab architecture : 
+
+![Global Test Lab Architecture](https://github.com/Ben-MBA/Mozium/blob/master/TestLab.png)
 
 Seleium Grid is the core of this architecture. In fact the hub will manage all the tests requests to run them in the right node. 
 All the architecture can be deployed in the same physical machine, multiple machines or virtual machines.
