@@ -42,15 +42,15 @@ Mozium also offers a set of analysis tools, reporting and investigation facility
 # Global test design
 TestDesign : 
 
-![Test Design](https://github.com/Ben-MBA/Mozium/blob/master/TestDesign.png)
+![Test Design](https://github.com/Ben-MBA/Mozium/blob/master/images/TestDesign.png)
 
 Mozium Design: 
 
-![Mozium Design](https://github.com/Ben-MBA/Mozium/blob/master/MoziumDesign.png)
+![Mozium Design](https://github.com/Ben-MBA/Mozium/blob/master/images/MoziumDesign.png)
 
 Global Design: 
 
-![Global Design ](https://github.com/Ben-MBA/Mozium/blob/master/GlobalDesign.png)
+![Global Design ](https://github.com/Ben-MBA/Mozium/blob/master/images/GlobalDesign.png)
 
 Two main layers will be set up to write the tests. The first encapsulates Mozium that wraps itself a set of software libraries. The second encapsulates the tests. This layer is composed of four parts:
 • Tests (were a result of functional tests)
@@ -63,11 +63,12 @@ Two main layers will be set up to write the tests. The first encapsulates Mozium
 
 Global Test Lab architecture : 
 
-![Global Test Lab Architecture](https://github.com/Ben-MBA/Mozium/blob/master/TestLab.png)
+![Global Test Lab Architecture](https://github.com/Ben-MBA/Mozium/blob/master/images/TestLab.png)
 
 Seleium Grid is the core of this architecture. In fact the hub will manage all the tests requests to run them in the right node. 
 All the architecture can be deployed in the same physical machine, multiple machines or virtual machines.
 The best configuration is to distribute the charge in multiple support configuration (if we can).
-Mobile plateform can be related to the hub of the deployed grid to. We can setup the Appium alone but we can use it by passing by the hub. It is recommanded in order to see get all in one grid dashboard.
+Mobile platform can be related to the hub of the deployed grid to. We can setup the Appium alone but we can use it by passing by the hub. It is recommanded in order to see get all in one grid dashboard.
 
 
+FULL PRESENTATION IS : [Here](https://github.com/Ben-MBA/Mozium/blob/master/Mozium2017.pptx)
