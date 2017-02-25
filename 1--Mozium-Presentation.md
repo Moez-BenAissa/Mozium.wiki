@@ -71,4 +71,4 @@ The best configuration is to distribute the charge in multiple support configura
 Mobile platform can be related to the hub of the deployed grid to. We can setup the Appium alone but we can use it by passing by the hub. It is recommanded in order to see get all in one grid dashboard.
 
 
-FULL PRESENTATION IS : [Here](https://github.com/Ben-MBA/Mozium/blob/master/Mozium2017.pptx)
+FULL PRESENTATION IS : [Here](https://github.com/Ben-MBA/Mozium/blob/master/Mozium-fr.pptx)
